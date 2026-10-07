@@ -82,11 +82,11 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 ## Fase 7 · Release 0.1.0
 - [x] Versión 0.1.0, `CHANGELOG.md`
 - [x] `uv build` genera wheel y sdist con `data/openapi.json` dentro
+- [ ] Tag `v0.1.0` y publicación en PyPI (requiere cuenta/token del autor; pendiente de decisión)
 
 **Sanity checks**
 - [x] Instalación del wheel en venv limpio + quickstart OK (Python 3.10 y 3.13)
 - [x] `uv run pytest -m live` OK
-- [ ] Tag `v0.1.0` y publicación en PyPI (requiere cuenta/token del autor; pendiente de decisión)
 
 ## Backlog v2 (solo si hace falta)
 - [ ] Caché en disco por URL
