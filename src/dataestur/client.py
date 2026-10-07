@@ -118,6 +118,7 @@ class DataesturClient:
     # -- Lifecycle -------------------------------------------------------------
 
     def close(self) -> None:
+        """Close the underlying HTTP connection pool."""
         self._http.close()
 
     def __enter__(self) -> DataesturClient:

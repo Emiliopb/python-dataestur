@@ -66,26 +66,32 @@ class Dataset:
 
     @property
     def id(self) -> str:
+        """Dataset id without the ``_DL`` suffix, e.g. ``"FRONTUR"``."""
         return self.spec.id
 
     @property
     def title(self) -> str:
+        """Human-readable title (in Spanish, as published)."""
         return self.spec.title
 
     @property
     def description(self) -> str:
+        """Long description from the API spec (date filtering rules, etc.)."""
         return self.spec.description
 
     @property
     def category(self) -> str:
+        """Catalog category, e.g. ``"VIAJES Y OCIO - VIAJES"``."""
         return self.spec.category
 
     @property
     def frequency(self) -> str:
+        """``"monthly"``, ``"annual"`` or ``"none"`` (no date filters)."""
         return self.spec.frequency
 
     @property
     def available_from(self) -> str | None:
+        """First period with data according to the spec (``"YYYY-MM"`` or ``"YYYY"``)."""
         return self.spec.available_from
 
     @property

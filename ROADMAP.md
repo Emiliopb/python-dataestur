@@ -70,14 +70,14 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 - [x] Live: `DIRCE_EMPRESAS_TURISMO_DL` (csv) devuelve DataFrame no vacío
 
 ## Fase 6 · Documentación bilingüe
-- [ ] `README.md` (EN): instalación, quickstart, explorar catálogo, descargar, filtros, errores
-- [ ] `README.es.md` (ES): misma estructura; enlaces cruzados
-- [ ] Ejemplos: FRONTUR, EGATUR, EOH_PROV_DL
-- [ ] Docstrings en las clases/métodos públicos
+- [x] `README.md` (EN): instalación, quickstart, explorar catálogo, descargar, filtros, errores
+- [x] `README.es.md` (ES): misma estructura; enlaces cruzados
+- [x] Ejemplos: FRONTUR, EGATUR, EOH_PROV_DL
+- [x] Docstrings en las clases/métodos públicos
 
 **Sanity checks**
-- [ ] Todos los snippets de ambos README ejecutados sin error contra la API real
-- [ ] Ambos README con las mismas secciones
+- [x] Todos los snippets de ambos README ejecutados sin error contra la API real (`scripts/check_readme.py`: 10+10 snippets OK)
+- [x] Ambos README con las mismas secciones (18 encabezados, 10 bloques python)
 
 ## Fase 7 · Release 0.1.0
 - [ ] Versión 0.1.0, `CHANGELOG.md`
@@ -99,3 +99,4 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 - 2026-10-07 · Fase 1: scaffolding (pyproject, ruff, pytest, CI, MIT); checks locales OK en 3.13 y 3.10; ruff excluye *.md · Siguiente: confirmar CI verde y Fase 2 (cliente HTTP)
 - 2026-10-07 · Sondeo de frescura de los 124 datasets (ver CLAUDE.md: fechas, filtros obligatorios, endpoints rotos) · Siguiente: Fase 2 (cliente HTTP)
 - 2026-10-07 · Fases 2–5: client (reintentos tenacity, errores 500 de parámetros), catalog (spec empaquetada, refresh), datasets (list/search/get/params/options/download con validación y sugerencias), parsing (xlsx/csv latin-1 `;` `,`, tidy+fecha). 43 tests offline (3.10 y 3.13) + 5 live OK · Siguiente: Fase 6 (docs bilingües)
+- 2026-10-07 · Fase 6: README.md (EN) + README.es.md (ES) con la misma estructura; `scripts/check_readme.py` ejecuta todos los snippets en vivo (OK) y compara la estructura; ejemplos FRONTUR/EGATUR/EOH_PROV devuelven datos; docstrings completos (ruff D1 OK) · Siguiente: Fase 7 (release 0.1.0)

@@ -51,6 +51,7 @@ class ParamSpec:
 
     @property
     def is_date(self) -> bool:
+        """Whether this is one of the ``desde/hasta`` date parameters."""
         return self.name in DATE_PARAMS
 
 
