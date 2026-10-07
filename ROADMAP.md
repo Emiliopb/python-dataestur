@@ -16,16 +16,16 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 - [x] Ambos ficheros existen en la raíz y están commiteados
 
 ## Fase 1 · Scaffolding
-- [ ] `pyproject.toml` (hatchling, deps, grupo dev: pytest, respx, ruff)
-- [ ] Paquete `src/dataestur/__init__.py` con `__version__`
-- [ ] Config de ruff y pytest (marker `live` excluido por defecto)
-- [ ] `.gitignore`, `LICENSE`
-- [ ] CI `.github/workflows/ci.yml` (ruff + pytest, Python 3.10–3.13)
+- [x] `pyproject.toml` (hatchling, deps, grupo dev: pytest, respx, ruff)
+- [x] Paquete `src/dataestur/__init__.py` con `__version__`
+- [x] Config de ruff y pytest (marker `live` excluido por defecto)
+- [x] `.gitignore`, `LICENSE` (MIT)
+- [x] CI `.github/workflows/ci.yml` (ruff + pytest, Python 3.10–3.13)
 
 **Sanity checks**
-- [ ] `uv sync` sin errores
-- [ ] `uv run ruff check . && uv run ruff format --check .` OK
-- [ ] `uv run pytest` OK (test de humo: `import dataestur`)
+- [x] `uv sync` sin errores
+- [x] `uv run ruff check . && uv run ruff format --check .` OK
+- [x] `uv run pytest` OK (test de humo: `import dataestur`)
 - [ ] CI verde en GitHub
 
 ## Fase 2 · Cliente HTTP
@@ -96,3 +96,4 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 
 ## Log de sesiones
 - 2026-10-07 · Exploración de la API (spec OpenAPI, descargas reales xlsx/csv) y de python-esios; plan aprobado; Fase 0 completada · Siguiente: Fase 1 (scaffolding)
+- 2026-10-07 · Fase 1: scaffolding (pyproject, ruff, pytest, CI, MIT); checks locales OK en 3.13 y 3.10; ruff excluye *.md · Siguiente: confirmar CI verde y Fase 2 (cliente HTTP)
