@@ -80,12 +80,13 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 - [x] Ambos README con las mismas secciones (18 encabezados, 10 bloques python)
 
 ## Fase 7 · Release 0.1.0
-- [ ] Versión 0.1.0, `CHANGELOG.md`
-- [ ] `uv build` genera wheel y sdist con `data/openapi.json` dentro
+- [x] Versión 0.1.0, `CHANGELOG.md`
+- [x] `uv build` genera wheel y sdist con `data/openapi.json` dentro
 
 **Sanity checks**
-- [ ] Instalación del wheel en venv limpio + quickstart OK
-- [ ] `uv run pytest -m live` OK
+- [x] Instalación del wheel en venv limpio + quickstart OK (Python 3.10 y 3.13)
+- [x] `uv run pytest -m live` OK
+- [ ] Tag `v0.1.0` y publicación en PyPI (requiere cuenta/token del autor; pendiente de decisión)
 
 ## Backlog v2 (solo si hace falta)
 - [ ] Caché en disco por URL
@@ -100,3 +101,4 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 - 2026-10-07 · Sondeo de frescura de los 124 datasets (ver CLAUDE.md: fechas, filtros obligatorios, endpoints rotos) · Siguiente: Fase 2 (cliente HTTP)
 - 2026-10-07 · Fases 2–5: client (reintentos tenacity, errores 500 de parámetros), catalog (spec empaquetada, refresh), datasets (list/search/get/params/options/download con validación y sugerencias), parsing (xlsx/csv latin-1 `;` `,`, tidy+fecha). 43 tests offline (3.10 y 3.13) + 5 live OK · Siguiente: Fase 6 (docs bilingües)
 - 2026-10-07 · Fase 6: README.md (EN) + README.es.md (ES) con la misma estructura; `scripts/check_readme.py` ejecuta todos los snippets en vivo (OK) y compara la estructura; ejemplos FRONTUR/EGATUR/EOH_PROV devuelven datos; docstrings completos (ruff D1 OK) · Siguiente: Fase 7 (release 0.1.0)
+- 2026-10-07 · Fase 7: versión 0.1.0, CHANGELOG, `uv build` (wheel+sdist con openapi.json); wheel en venv limpio 3.10/3.13 OK; checks finales: ruff OK, 43 offline (3.10/3.13), 5 live, 21/21 README OK · Siguiente: decidir tag/PyPI o backlog v2

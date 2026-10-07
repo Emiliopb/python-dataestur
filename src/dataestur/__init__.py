@@ -1,6 +1,6 @@
 """Python client for the DataEstur API (Spanish tourism open data)."""
 
-__version__ = "0.0.1"
+__version__ = "0.1.0"
 
 from dataestur.catalog import Catalog, DatasetSpec, ParamSpec  # noqa: E402
 from dataestur.client import DataesturClient  # noqa: E402
