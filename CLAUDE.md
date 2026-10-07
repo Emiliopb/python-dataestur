@@ -26,7 +26,7 @@ Inspirada en [python-esios](https://github.com/datons/python-esios) (cliente + m
   - Los valores de los enums cambian entre datasets (p. ej. nombres de CCAA): validar siempre contra el enum de cada ruta.
 - Respuesta 200: adjunto (`content-disposition: attachment; filename=x.xlsx|csv`).
   - 89 rutas xlsx (`application/vnd.ms-excel`), 35 csv (`application/octet-stream`).
-  - CSV: separador `;`, encoding **latin-1**.
+  - CSV: separador `;`, decimal `,`, encoding **latin-1**. El formato se detecta por los bytes (`PK` = xlsx) porque la spec falla: NATURALEZA_* se declaran csv y devuelven xlsx.
   - Formato largo, p. ej. FRONTUR: `AÑO, MES, PAIS_RESIDENCIA, TIPO_VISITANTE, CCAA_DESTINO, VISITANTES` (342 filas/mes).
 - Errores: 500 con texto `Invalid parameters in the query string or body.`; 504 intermitentes (timeout 30 s Azure Front Door) → reintentar.
 - Frescura (sondeo 2026-10-07, `desde (año)=2024`): la mayoría llega a **2026-06/2026-08** (FRONTUR, EGATUR, EOH, EOAC/EOAP/EOTR, AENA, afiliación, SEPE). Más recientes: calidad del aire, conectividad aérea y vivienda turística privada hasta 2026-09. Las de conectividad aérea "por inicio de viaje" llegan hasta 2026-12 porque recogen viajes futuros. Anuales (CST, naturaleza, DIRCE, cobertura): 2024–2025. Desactualizados: IPC nacional y turismo receptor (2025-12), MUSEO (2022-01), INTENSIDAD_TRAFICO_* (2022-12).
@@ -49,7 +49,8 @@ df = ds.download(start="2024-01", end="2024-12", ccaa_de_destino="Canarias")
 ```
 - `start`/`end`: `"YYYY-MM"`, `"YYYY"`, `date`/`datetime`. Datasets anuales ignoran el mes.
 - Filtros: kwargs snake_case sin acentos → nombre real; o `filters={"CCAA de destino": ...}`. Validación con sugerencias.
-- `tidy=True` (default): columnas snake_case y columna `date` si hay AÑO/MES. `raw=True` devuelve los bytes.
+- `tidy=True` (default): columnas snake_case sin acentos **conservando la ñ** (`AÑO`→`año`, `%`→`pct`) y columna `fecha` (1er día del mes) si hay `año`+`mes`. `raw=True` devuelve los bytes.
+- Errores: `DatasetNotFoundError` (id desconocido, con sugerencias), `InvalidParameterError` (validación local o 500 de parámetros del servidor, sin reintentar), `APIError` (resto, tras reintentar 5xx/red).
 
 ## Decisiones
 - Stack: Python ≥3.10, `httpx`, `tenacity`, `pandas`, `openpyxl`. Build: `hatchling`, gestión con `uv`.

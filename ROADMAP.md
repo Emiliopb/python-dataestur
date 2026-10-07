@@ -26,48 +26,48 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 - [x] `uv sync` sin errores
 - [x] `uv run ruff check . && uv run ruff format --check .` OK
 - [x] `uv run pytest` OK (test de humo: `import dataestur`)
-- [ ] CI verde en GitHub
+- [x] CI verde en GitHub
 
 ## Fase 2 · Cliente HTTP
-- [ ] `exceptions.py`: `DataesturError`, `APIError`, `InvalidParameterError`
-- [ ] `client.py`: `DataesturClient` (httpx, base_url configurable, User-Agent, `api_key` opcional / `DATAESTUR_API_KEY`, context manager)
-- [ ] Reintentos con backoff en 5xx/504/timeout; 500 "Invalid parameters" → `InvalidParameterError` sin reintentar
+- [x] `exceptions.py`: `DataesturError`, `APIError`, `InvalidParameterError`
+- [x] `client.py`: `DataesturClient` (httpx, base_url configurable, User-Agent, `api_key` opcional / `DATAESTUR_API_KEY`, context manager)
+- [x] Reintentos con backoff en 5xx/504/timeout; 500 "Invalid parameters" → `InvalidParameterError` sin reintentar
 
 **Sanity checks**
-- [ ] Test respx: 504, 504, 200 → devuelve contenido
-- [ ] Test respx: 500 "Invalid parameters" → `InvalidParameterError` y 1 sola llamada
-- [ ] Test: la query codifica `desde (año)` correctamente
+- [x] Test respx: 504, 504, 200 → devuelve contenido
+- [x] Test respx: 500 "Invalid parameters" → `InvalidParameterError` y 1 sola llamada
+- [x] Test: la query codifica `desde (año)` correctamente
 
 ## Fase 3 · Catálogo
-- [ ] Snapshot `src/dataestur/data/openapi.json` + `scripts/update_catalog.py`
-- [ ] `catalog.py`: modelo `DatasetSpec` / `ParamSpec` (id, título, descripción, categoría, formato, frecuencia, params, enums, defaults)
-- [ ] `client.catalog.refresh()` (descarga la spec viva en memoria)
+- [x] Snapshot `src/dataestur/data/openapi.json` + `scripts/update_catalog.py`
+- [x] `catalog.py`: modelo `DatasetSpec` / `ParamSpec` (id, título, descripción, categoría, formato, frecuencia, params, enums, defaults)
+- [x] `client.catalog.refresh()` (descarga la spec viva en memoria)
 
 **Sanity checks**
-- [ ] Carga 124 datasets desde el snapshot
-- [ ] Frecuencia detectada: mensual / anual / sin fechas (103 mensuales)
-- [ ] Formato detectado: 89 xlsx / 35 csv
-- [ ] Enums de `FRONTUR_DL` presentes y con `Todos` por defecto
+- [x] Carga 124 datasets desde el snapshot
+- [x] Frecuencia detectada: mensual / anual / sin fechas (103 mensuales)
+- [x] Formato detectado: 89 xlsx / 35 csv
+- [x] Enums de `FRONTUR_DL` presentes y con `Todos` por defecto
 
 ## Fase 4 · Datasets y descarga
-- [ ] `DatasetsManager`: `list()`, `search()`, `get()` (con o sin `_DL`, case-insensitive)
-- [ ] `Dataset`: `params`, `options()`, `download(start, end, filters=..., **kwargs, tidy, raw)`
-- [ ] Mapeo de fechas (`YYYY-MM`, `YYYY`, `date`) y kwargs snake_case → nombre real
-- [ ] Validación de filtros con sugerencias (difflib)
+- [x] `DatasetsManager`: `list()`, `search()`, `get()` (con o sin `_DL`, case-insensitive)
+- [x] `Dataset`: `params`, `options()`, `download(start, end, filters=..., **kwargs, tidy, raw)`
+- [x] Mapeo de fechas (`YYYY-MM`, `YYYY`, `date`) y kwargs snake_case → nombre real
+- [x] Validación de filtros con sugerencias (difflib)
 
 **Sanity checks**
-- [ ] Tests: `start="2024-03"` → `desde (año)=2024`, `desde (mes)=3`; dataset anual ignora mes
-- [ ] Tests: kwarg desconocido o valor fuera de enum → `InvalidParameterError` con sugerencia
-- [ ] Live: `get("FRONTUR").download("2025-01", "2025-01")` → 342 filas
+- [x] Tests: `start="2024-03"` → `desde (año)=2024`, `desde (mes)=3`; dataset anual ignora mes
+- [x] Tests: kwarg desconocido o valor fuera de enum → `InvalidParameterError` con sugerencia
+- [x] Live: `get("FRONTUR").download("2025-01", "2025-01")` → 342 filas (`pytest -m live`)
 
 ## Fase 5 · Parsing
-- [ ] `parsing.py`: xlsx/csv por content-type/filename; CSV `;` + latin-1
-- [ ] `tidy()`: columnas snake_case sin acentos + columna `date` desde año/mes
+- [x] `parsing.py`: xlsx/csv por content-type/filename; CSV `;` + latin-1
+- [x] `tidy()`: columnas snake_case sin acentos + columna `date` desde año/mes
 
 **Sanity checks**
-- [ ] Fixture xlsx pequeño → dtypes numéricos correctos
-- [ ] Fixture csv latin-1 `;` → `año` bien decodificado
-- [ ] Live: `DIRCE_EMPRESAS_TURISMO_DL` (csv) devuelve DataFrame no vacío
+- [x] Fixture xlsx pequeño → dtypes numéricos correctos
+- [x] Fixture csv latin-1 `;` → `año` bien decodificado
+- [x] Live: `DIRCE_EMPRESAS_TURISMO_DL` (csv) devuelve DataFrame no vacío
 
 ## Fase 6 · Documentación bilingüe
 - [ ] `README.md` (EN): instalación, quickstart, explorar catálogo, descargar, filtros, errores
@@ -98,3 +98,4 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 - 2026-10-07 · Exploración de la API (spec OpenAPI, descargas reales xlsx/csv) y de python-esios; plan aprobado; Fase 0 completada · Siguiente: Fase 1 (scaffolding)
 - 2026-10-07 · Fase 1: scaffolding (pyproject, ruff, pytest, CI, MIT); checks locales OK en 3.13 y 3.10; ruff excluye *.md · Siguiente: confirmar CI verde y Fase 2 (cliente HTTP)
 - 2026-10-07 · Sondeo de frescura de los 124 datasets (ver CLAUDE.md: fechas, filtros obligatorios, endpoints rotos) · Siguiente: Fase 2 (cliente HTTP)
+- 2026-10-07 · Fases 2–5: client (reintentos tenacity, errores 500 de parámetros), catalog (spec empaquetada, refresh), datasets (list/search/get/params/options/download con validación y sugerencias), parsing (xlsx/csv latin-1 `;` `,`, tidy+fecha). 43 tests offline (3.10 y 3.13) + 5 live OK · Siguiente: Fase 6 (docs bilingües)
