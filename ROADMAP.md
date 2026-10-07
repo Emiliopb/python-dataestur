@@ -97,3 +97,4 @@ Estado vivo del proyecto. Reglas en `CLAUDE.md`:
 ## Log de sesiones
 - 2026-10-07 · Exploración de la API (spec OpenAPI, descargas reales xlsx/csv) y de python-esios; plan aprobado; Fase 0 completada · Siguiente: Fase 1 (scaffolding)
 - 2026-10-07 · Fase 1: scaffolding (pyproject, ruff, pytest, CI, MIT); checks locales OK en 3.13 y 3.10; ruff excluye *.md · Siguiente: confirmar CI verde y Fase 2 (cliente HTTP)
+- 2026-10-07 · Sondeo de frescura de los 124 datasets (ver CLAUDE.md: fechas, filtros obligatorios, endpoints rotos) · Siguiente: Fase 2 (cliente HTTP)

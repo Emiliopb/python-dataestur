@@ -29,6 +29,10 @@ Inspirada en [python-esios](https://github.com/datons/python-esios) (cliente + m
   - CSV: separador `;`, encoding **latin-1**.
   - Formato largo, p. ej. FRONTUR: `AÑO, MES, PAIS_RESIDENCIA, TIPO_VISITANTE, CCAA_DESTINO, VISITANTES` (342 filas/mes).
 - Errores: 500 con texto `Invalid parameters in the query string or body.`; 504 intermitentes (timeout 30 s Azure Front Door) → reintentar.
+- Frescura (sondeo 2026-10-07, `desde (año)=2024`): la mayoría llega a **2026-06/2026-08** (FRONTUR, EGATUR, EOH, EOAC/EOAP/EOTR, AENA, afiliación, SEPE). Más recientes: calidad del aire, conectividad aérea y vivienda turística privada hasta 2026-09. Las de conectividad aérea "por inicio de viaje" llegan hasta 2026-12 porque recogen viajes futuros. Anuales (CST, naturaleza, DIRCE, cobertura): 2024–2025. Desactualizados: IPC nacional y turismo receptor (2025-12), MUSEO (2022-01), INTENSIDAD_TRAFICO_* (2022-12).
+- Filtros obligatorios no marcados en la spec: el servidor responde 500 con mensaje propio (`You must select a value for province!`, `...for ccaa!`, `You must select a year.`) → propagar ese mensaje en la excepción. Casos: IND_RENTABILIDAD_PROVINCIA (Provincia), IPC_CCAA* (CCAA), TURISMO_INTERNO_MUN_MUN (año).
+- Rotos a 2026-10-07: IPC_NACIONAL_MEDIA_ANUAL y TURISMO_INTERNO_MUN_MUN (500 incluso con parámetros); BALANZA_DE_PAGOS_SALDO devuelve 0 filas.
+- Volumen: hay datasets de ~800k filas desde 2024 (GASTO_TPV_*, TURISMO_*_MUN_PAIS) e INTENSIDAD_TRAFICO_SEMANA completo pesa ~19 MB → aconsejar filtrar por fechas.
 - Auth: la spec declara `Ocp-Apim-Subscription-Key` (header) / `subscription-key` (query), pero no hace falta. Soportarla como opcional.
 
 ## API pública objetivo
